@@ -1,0 +1,8 @@
+ ●What is the IP address of the infected Windows client? 10.1.17.215
+● What is the host name of the infected Windows client? Host=DESKTOP-L8C5GSJ
+● What is the MAC address of the infected Windows client? 00:d0:b7:26:4a:74
+● What is the user account name from the infected Windows client? shutchenson
+● (advanced) What is the likely domain name for the fake Google
+Authenticator page? google-authenticator.burleson-appliance.nets
+● (advanced) What are the IP addresses used for C2 servers for this
+infection?

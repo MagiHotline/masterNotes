@@ -1,0 +1,3 @@
+5.1
+
+- Qual è la password recuperata? msfadmin msfadmin | service service

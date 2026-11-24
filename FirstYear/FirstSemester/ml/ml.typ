@@ -1196,3 +1196,101 @@ point. Basically, the higher the perplexity is the higher value variance has._
 #figure(
   image("figures/pca_vs_tsne.png", width: 80%),
 )
+
+= Kernel-based Learning methods & Support Vector Machines
+
+== Large Margin Classifier 
+
+The margin of a classifier is the distance to the closest points of either
+class. Large margin classifiers attempt to maximize this.
+For any separating hyperplane, there exists a set of “closest points”. These are called the *support vectors*.
+For $n$ dimensions, there will be at least $n+1$ support vectors.
+The samples that lie exactly on these two boundary hyperplanes H1 and H2 are called
+Support Vectors. They are the critical points that determine the position and
+orientation of the separating hyperplane (the middle line).
+
+How to measure the margin? Notice that the margin is the distance to the support
+vectors, i.e., the “closest points”, on either side of the hyperplane.
+When deriving the SVM margin mathematically, we typically compute the distance from the separating hyperplane:
+$
+  w dot x + b = 0
+$
+to one side of the margin, e.g. to
+$
+  w dot x + b = 1
+$
+The distance is:
+$
+  d = 1/(||w||)
+$
+however, since the *total margin* is the distance between both margin boundaries:
+$
+  w dot x + b = 1 "  " w dot x + b = -1
+$
+The *full margin width is*: 
+$
+  d = 2 / (||w||)
+$
+
+#figure(
+  image("figures/margin_svm.png", width: 80%),
+)
+
+*Select the hyperplane with the largest margin where the points are classified
+correctly and outside the margin!*
+
+Maximizing the margin is equivalent to minimizing the norm of the
+weights (subject to separating constraints). 
+
+$
+  min_(w,b) ||w||\
+  "subject to: " y_i (w dot x_i + b) >= 1, forall i
+$
+The minimization criterion wants w to be as small as possible!
+The constraint makes sure that the data is *separable*!
+
+== Soft Margin Classification
+
+What do we do if the dataset is not linearly separable? 
+
+#figure(
+  image("figures/soft_margin.png", width: 80%),
+)
+
+This quadratic optimization does not converge for non-linearly separable
+datasets. Therefore, we need to do some modifications.
+We modify the constraints by adding “slack” variables, which enable vectors to cross the margin.
+$
+  y_i(w dot x_i + b) >= 1 - xi_i, forall i
+$
+The value of the $xi_i$ indicates the position of the vector w.r.t to the hyperplane. So the minimize function becomes:
+$
+  min_(w,b) ||w||^2 + C sum_i xi_i\
+  "subject to: " y_i (w dot x_i + b) >= 1 - xi_i, forall i "with" xi_i >= 0
+$
+$C$ is a regularization parameter. Small $C$, large marigin, constraints to be easily ignored. Large $C$ it's a very narrow margin and constraints are hard to ignore. In other words:
+- C is a user-defined parameter that represents the _cost_ for misclassified data.
+- C determines the sensitivity of the classifier to the errors and its generalization performance.
+To find the slack variable you can see it as:
+$
+  xi_i = cases(
+    0 &"if" y_i(w dot x_i + b) >= 1, 
+    1 - y_i (w dot x_i + b) &"otherwise"
+  )
+$
+or
+$
+  xi_i &= max(0, 1 - y_i (w dot x_i + b))\
+  &= max(0, 1 - y y') "Hinge Loss"
+$
+Where $y$ is the true label and $y'$ is the predicted label. The hinge loss is a convex function that penalizes misclassified points and points that are within the margin.
+Or you can derive this other formula:
+$
+  min_(w,b) ||w||^2 + C sum_i max(0, 1 - y_i (w dot x_i + b))\
+$
+This is an unconstrained problem.
+
+== Support Vector in Non-linear case 
+
+Support vectors are all points for which a slack variable exists.
+Datasets that are non linearly separable with some noise work out great. 

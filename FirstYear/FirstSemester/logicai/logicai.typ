@@ -13,13 +13,13 @@ There are two main goals for this course:
 - Introducing a notion of deduction 
 - Introducing Curry Howard Isomorphism, that connect the notion of computation with the notion of deduction. A proof is just a mathematical object that can be manipulated and transformed.
 
-#def("Logical System", [
+#def(title: "Logical System")[
   A logical system has at least three components: 
   
   - Syntax (an alphabet, a grammar, a set of well-formed formulas)
   - Semantics (in order to link a meaning to the syntax)
   - Deductive system (a set of rules to derive new formulas from the existing ones)
-])
+]
 
 Perhaps, in the past you have encountered a logical system like Natural Deduction, tableaux, or sequent calculus.
 
@@ -71,14 +71,14 @@ The set PROP of propositions is the _smallest_ set $X$ with the properties:
 
 We need the following induction principles in order to use proof by induction:
 
-#thm("Induction Principle", [
+#thm(title: "Induction Principle", [
   Let $A$ be property when $A(phi)$ holds for all $phi in$ PROP if: 
   + $A(p_i)$ holds for all $i in NN$ and $A(bot)$ holds
   + $A(phi)$ and $A(psi)$ hold implies $A(phi and psi)$, $A(phi or psi)$, $A(phi arrow psi)$, $A(psi arrow.l.r phi)$ hold
   + $A(phi)$ holds implies $A(not phi)$ holds 
 ]) <label:indprinc>
 
-#thm("Definition by Recursion", [
+#thm(title: "Definition by Recursion", [
   Let mappings $H_(ballot) : A^2 arrow A$ and $H_(not) : A arrow A$ be given and let $H_("at")$ be a mapping from the set of atoms into $A$,
   then there exists exactly one mapping $F: "PROP" arrow A$ such that
   /*
@@ -92,7 +92,7 @@ We need the following induction principles in order to use proof by induction:
   */
 ])
 
-#thm("Primitive Recursion", [
+#thm(title: "Primitive Recursion", [
   $exists ! f : NN arrow NN$ and $h : NN times NN arrow NN$
   where $c in NN$ such that $f(0) = c$ and $forall n in NN, f(n + 1) = H(f(n))$: 
   - $Omega$ class of satisfying sets $Z$
@@ -126,7 +126,7 @@ Since I am violating the fact that $f$ is the smallest one, this is impossible.
 
 The following two definitions are equal: 
 
-#def("1", [
+#def(title: "1", [
   A mapping $v: "PROP" arrow {0,1}$ is a valuation if: 
   - $v(p_i) in {0,1}$ for all $i in NN$ and $v(bot) = 0$
   - $v(phi and psi) = min(v(phi), v(psi))$
@@ -136,7 +136,7 @@ The following two definitions are equal:
   - $v(not phi) = 1 - v(phi)$ 
 ])
 
-#def("2", [
+#def(title: "2", [
   A mapping $v: "PROP" arrow {0,1}$ is a valuation if: 
   - $v(p_i) in {0,1}$ for all $i in NN$ and $v(bot) = 0$
   - $v(phi and psi) = 1$ iff $v(phi) = v(psi) = 1$
@@ -148,7 +148,7 @@ The following two definitions are equal:
 
 == Tautology 
 
-#def("3", [
+#def(title: "3", [
   Let $Gamma$ be a set propositions, $phi$ is a tautology if $forall v$ valuation, 
   $
     Gamma tack.rr arrow.double.r.l forall v: ([psi]_v = 1 " for all " psi in Gamma) arrow.double.r.l [phi]_v = 1
@@ -355,7 +355,7 @@ prooftree(rule(
   // Continua a casa
 
 
-#thm("Pierce's law", [
+#thm(title: "Pierce's law", [
   Pierce's law is a theorem in propositional logic that states:
 $
   ((P arrow Q) arrow P) arrow P
@@ -409,18 +409,18 @@ Redundant rules can be eliminated, in some other deductive systems, but in Natur
 
 A derivation $phi$ is a finite tree of formulas where each node is a formula and each edge is an inference rule. The root of the tree is the conclusion and the leaves are the premises.
 
-#def("Derivability", [
+#def(title: "Derivability", [
   Let $cal(L)$ be a language and $Gamma$ a set of formulas
 
     + $Gamma subset.eq "WFF"_(cal(L))$ derives $phi$ ($Gamma tack phi$) if there exists $Pi / phi$ s.t. $cal(H)p[Pi] subset.eq Gamma$
     + $phi$ is a theorem if $emptyset tack phi$
 ])
 
-#def("Eliminability", [
+#def(title: "Eliminability", [
   An inference rule $R$ is eliminable if for each derivation $Pi / phi$ in which $R$ is used there exists another derivation $Pi^* / phi$ in which $R$ is not used and $cal(H)p[Pi^*] subset.eq cal(H)p[Pi] subset.eq Gamma$.
 ])
 
-#def("Equivalence", [
+#def(title: "Equivalence", [
   Let's take two different deductive systems $I$ and $J$. $I$ and $J$ are equivalent if:
   $
     forall Gamma, phi, Gamma tack_I phi arrow.double.long.r.l Gamma tack_J phi
@@ -430,7 +430,7 @@ A derivation $phi$ is a finite tree of formulas where each node is a formula and
 Exercise for home: Prove that we can sussume / replace in the derivation,
 EX FALSO by RAA and in the hint is copying the following proof: 
 
-#thm("Example", [
+#thm(title: "Example", [
 Let's define $cal(N)$ natural deduction, with this set of rules: {EF, RAA, TND, $arrow I\/E$, $and I\/E$, $or I \/E$}.
 
 $
@@ -522,7 +522,7 @@ $
 - Connectives: $not, and, or, arrow, arrow.l.r, bot, forall, exists$
 - Auxialiary symbols: $(, )$
 
-#def("Terms", [
+#def(title: "Terms", [
   TERM is the smallest set $X$ with the properties: 
 
   - $c_i in X (i in I)$ and $x_i in X (i in N)$.
@@ -531,7 +531,7 @@ $
   TERM is our _set of terms._
 ])
 
-#def("Formulas", [
+#def(title: "Formulas", [
   FORM is the smalles set $X$ with the properties:
   - $bot in X; P_i in X$ if $r_i = 0; t_1, dots, t_(r_i) in$ TERM $arrow.long.double P_i(t_1, dots, t_(r_i)) in X; t_1, t_2 in$ TERM $arrow.double t_1 = t_2 in X$,
   - $phi, psi in X arrow.long.double (phi and psi), (phi or psi), (phi arrow psi), (psi arrow.l.r phi) in X$,
@@ -539,11 +539,11 @@ $
   - $phi in X arrow.long.double (forall x_i phi), (exists x_i phi) in X$.  
 ])
 
-#def("Induction for terms", [
+#thm(title: "Induction for terms", [
   Let $A(t)$ be a property of terms. If it holds for $t$  a variable or a constant and if $A(t_1), dots A(t_n) arrow.double A(f(t_1, dots, t_n))$ for all function $f$ then $A(t)$ holds for all $t in$ TERM.
 ])
 
-#def("Induction for formulas", [
+#thm(title: "Induction for formulas", [
   Let $A(phi)$ be a property of formulas. If:
 
   - $A(phi)$ for atomic $phi$
@@ -553,7 +553,7 @@ $
 ])
 
 
-#def("Free variables", [
+#def(title: "Free variables", [
   The set $"FV"(t)$ of free variables of $t$ is defined by: 
 
   - $"FV"(x_i) := {x_i}$, $"FV"(overline(c)_i) := emptyset$
@@ -561,7 +561,7 @@ $
 ])
 
 
-#def("Free variables for formuals", [
+#def(title: "Free variables for formuals", [
   The set $"FV"(t)$ of free variables of $t$ is defined by: 
 
   - $"FV"(P(t_1, dots, t_n)) := "FV"(t_1) union dots union "FV"(t_n)$
@@ -570,7 +570,7 @@ $
   - $"FV"(forall x_i phi) := "FV"(exists x_i phi) := "FV"(phi) - {x_i}$
 ])
 
-#def("Closed variables", [
+#def(title: "Closed variables", [
   $phi$ is closed variable if 
   $
     "FV"(phi) = emptyset
@@ -579,7 +579,7 @@ $
   A formula without quantifiers is called _open_ formula. 
 ])
 
-#def("Subformulas", [
+#def(title: "Subformulas", [
   A subformula can be inductively defined:
   - $"sub"(phi) = {phi}$
   - $"sub"(phi dot.big psi) = "sub"(phi) union "sub"(psi) union {phi dot.big psi}$ for $dot.big in {and, or, arrow, arrow.l.r}$
@@ -587,11 +587,11 @@ $
   - $"sub"(forall x_i phi) = "sub"(exists x_i phi) = "sub"(phi) union {forall x_i phi, exists x_i phi}$
 ])
 
-#def("Free and Bound occurrences", [
+#def(title: "Free and Bound occurrences", [
 An occurence of a variable $x$ in $delta$ is BOUND, if $x$ occurs in $phi in "sub"{delta}$ and $phi equiv {"Q"x.phi}$ ... FINIRE A CASA
 ])
 
-#def("Substitution", [
+#def(title: "Substitution", [
   We define substitution of a variable $x$ with a term $t$ in a formula $phi$ as follows:
   $
     phi[t\/x]
@@ -688,13 +688,13 @@ $
 $
 
 We also need to introduce the notion of _maximally consistent sets_.
-#def("Characterization of inconsistent Set")[
+#prop(title: "Characterization of inconsistent Set")[
   $
   Gamma tack bot arrow.long.double.l.r forall phi . Gamma tack phi arrow.long.double.l.r exists phi . Gamma tack phi and Gamma tack not phi
   $
 ]
 
-#def("Maximally consistent set")[
+#def(title: "Maximally consistent set")[
   $
   Gamma tack.not bot &Gamma "is maximally consistent if " Delta tack.not bot, Gamma subset.eq Delta arrow.long.double Gamma = Delta
   $
@@ -702,7 +702,7 @@ We also need to introduce the notion of _maximally consistent sets_.
 
 Let's define these other propositions:
 
-#def("Proposition 1")[
+#prop(title: "Proposition 1")[
   $
     Gamma subset.eq W W F_(cal(L)) "if" Gamma tack bot "then" forall L "interpration"\
     U and rho_U, rho_U tack.rr Gamma
@@ -729,7 +729,7 @@ $
 $
 The first defintion is the one of *Henkin Set*: 
 
-#def("Henkin Set")[
+#def(title: "Henkin Set")[
   $Gamma subset.eq (W F F )_cal(L)$ is an Henkin Set if for each $exists x. phi(x)$ there exists a constant $c$ such that:
   $
     Gamma tack  exists x . phi(x) arrow phi(c)
@@ -737,13 +737,13 @@ The first defintion is the one of *Henkin Set*:
   Notice that we extending the language.
 ]
 
-#def("Proposition 2")[
+#prop(title: "Proposition 2")[
   If $Gamma$ is an Henkin Set and $Delta subset.eq W F F_cal(L)$ with respect $Gamma subset.eq Delta$, $Delta$ is an Henkin Set. 
 ]
 
 We'll now have to introduce the notion of 'H-extension'.
 
-#def("H-extension")[
+#def(title: "H-extension")[
   This defintion is split in two parts:
   - $L$ language, we call 'H-extension' of $L$ a new language $L^H$ obtained by adding to the set of constants of $L$ the following set: 
   $
@@ -757,7 +757,7 @@ We'll now have to introduce the notion of 'H-extension'.
 
 So I would like to connect derivability from the L language also in the H-extension.
 
-#def("Lemma 4")[
+#lemma(title: "Lemma 4")[
   Suppose $Gamma union {phi}$ and $Gamma tack phi$. If I am deriving this in the H-extension of the language then I can derive it in the original language.
   $
     Gamma tack_(L^H) phi arrow.long.double.l.r Gamma tack_L phi
@@ -778,7 +778,7 @@ So I would like to connect derivability from the L language also in the H-extens
 
 We skip the proof of the Henkin extension (Lemma 5), but we can say that it is a very important result in order to prove the completeness theorem.
 
-#def("Lemma 6")[
+#lemma(title: "Lemma 6")[
   $Gamma$ formulas is $W F F_cal(L)$,
   $
     forall phi in cal(L), underbrace(Gamma^H,"Henkin Extension") tack phi arrow.long.double Gamma tack phi
@@ -787,11 +787,11 @@ We skip the proof of the Henkin extension (Lemma 5), but we can say that it is a
 
 Another proposition that follows:
 
-#def("Proposizione 7")[
+#prop(title: "Proposizione 7")[
   $Gamma subset.eq W F F_cal(L)$, if $Gamma$ consistent ($Gamma tack.not bot$) $arrow.double.long$ $Gamma^H tack.not bot$.
 ]
 
-#def("Henkin Closure")[
+#def(title: "Henkin Closure")[
   $Gamma subset.eq W F F_cal(L)$, consider the following sequence:
   $
     &Gamma_0 = Gamma " if " L = L_0\
@@ -803,7 +803,7 @@ Another proposition that follows:
   $ 
 ]
 
-#def("Theorem 9 ")[
+#thm(title: "Theorem 9")[
   $Gamma subset.eq W F F_cal(L)$ and $Gamma tack.not bot$:
 
   + $\#[Gamma^*] = \#[Gamma]$
@@ -833,7 +833,7 @@ for the first order language:
   $
 ]
 
-#def("Intermezzo: Zorn's Lemma (Hausdroff's' 1914)")[
+#lemma(title: "Intermezzo: Zorn's Lemma (Hausdroff's' 1914)")[
   Let $<U, <= >$ be a partially ordered set such that every $V subset.eq U$ which is
   totally ordered by $<=$ has an upper bound in $U$. Then $U$ has a maximal member $z$
   w.r.t  $<=$ (no $x in U$ such that $x >= z$).
@@ -841,7 +841,7 @@ for the first order language:
   Zorn's Lemma is equivalent to _Axiom of Choice_. 
 ]
 
-#def("Theorem 10 (Lindenbaum's Lemma)")[
+#thm(title: "Theorem 10 (Lindenbaum's Lemma)")[
   $Gamma subset.eq W F F_cal(L)$, $exists Gamma^"MC"$, $Gamma subset.eq Gamma^"MC"$ such that:
   $
     Gamma^"MC" "maximally consistent"\
@@ -876,7 +876,7 @@ for the first order language:
 In order to prove satisfiability, we need to define at least one model for the maximally consistent Henkin Set.
 We have to indroduce the notion of _syntactical modal_.
 
-#def("Proposition 11")[
+#prop(title: "Proposition 11")[
   $Gamma$ is maximally consistent: 
 
   + $Gamma$ clsoed under derivability 
@@ -885,7 +885,7 @@ We have to indroduce the notion of _syntactical modal_.
   + $forall phi, psi (phi arrow psi) in Gamma arrow.long.double.l.r phi in Gamma arrow psi in Gamma$
 ]
 
-#def("Proposition 12")[
+#prop(title: "Proposition 12")[
   Let $Gamma$ be a maximally consistent set. 
   Let $tilde subset.eq W F F_cal(L) x W F F_cal(L)$ be $t tilde w$, $t, u in "TERMS" arrow.double.l.r.long t = u in Gamma$: 
   $
@@ -900,7 +900,7 @@ We have to indroduce the notion of _syntactical modal_.
   $
 ] 
 
-#def("Proposition 13")[
+#prop(title: "Proposition 13")[
   $Gamma$ maximally consistent set $t_1, dots, t_n, u_1, dots, u_n$ terms s.t. $forall i in [1,n] t_i = u_i$:
   + $forall f$ function symbol:
     $
@@ -912,7 +912,7 @@ We have to indroduce the notion of _syntactical modal_.
     $
 ] 
 
-#def("the syntactical model")[
+#def(title: "the syntactical model")[
   $Delta in W F F_cal(L)$ maximally consistent Henkin set. 
   $
     cal(U) = < cal(C)^cal(L) backslash tilde, [ . ]^cal(U) >
@@ -931,7 +931,7 @@ We have to indroduce the notion of _syntactical modal_.
   This is also called the _syntactic interpratation_.
 ]
 
-#def("Theorem 15")[
+#thm(title: "Theorem 15")[
   // fix
   $Delta in W F F_cal(L)$ maximally consistent is the syntactic interpreation 
   $rho_u$ is $rho_u(x) = ||x||$ then 
@@ -950,7 +950,7 @@ We have to indroduce the notion of _syntactical modal_.
       arrow.long.double.l.r cal(U), rho_cal(U) tack.rr forall x. psi square$         
 ]
 
-#def("Lemma 16")[
+#lemma(title: "Lemma 16")[
   $Gamma subset.eq W F F_cal(L)$ s.t. $Gamma tack.not bot$ then $Gamma$ is satisfafiable.
   #ex[
     _Proof._
@@ -962,7 +962,7 @@ We have to indroduce the notion of _syntactical modal_.
   ]
 ]
 
-#def("Completeness Theorem")[
+#thm(title: "Completeness Theorem")[
   $
   Gamma tack.rr phi arrow.double Gamma tack phi
   $
@@ -1108,7 +1108,7 @@ $
 we have a _preorder_.
 
 
-#def("Kripke model")[
+#def(title: "Kripke model")[
   A kripke model is a 4-ple:
   $
     cal(K) = <K, <=, V, tack.rr >
@@ -1126,7 +1126,7 @@ we have a _preorder_.
     - $k tack.rr not phi arrow.long.double.l.r$ $forall k' >= k, arrow.double.long$ if $k' tack.rr.not phi$
 ]
 
-#def("Corollario")[
+#prop(title: "Corollario")[
   - $k tack.rr not phi arrow.long.double.l.r$ for all $l >= k, l tack.rr.not phi$
   - $k tack.rr not phi arrow.long.double.l.r$ for all $l >= k$ there exists TODO
 ]
@@ -1140,10 +1140,690 @@ We say that $cal(H) tack.rr phi$ iff for each $k in cal(H)$ we have $k tack.rr p
 We say that $tack.rr phi$ iff for each $cal(H)$ we have $cal(H) tack.rr phi$.
 We say that $Gamma tack.rr phi$ iff for reach $cal(H)$ and for each $k in cal(H)$ we have $k tack.rr Gamma arrow.double.long k tack.rr phi$.
 
-#def["Soundness of Kripke's semantics"][
+#thm(title: "Soundness of Kripke's semantics")[
   $Gamma tack phi$ iff $Gamma tack.rr phi$.
 ]
 
 Se $tack phi arrow.double tack.rr phi$. Di conseguenza: $tack.rr.not phi arrow.double tack.not phi$. Cerchiamo un contromodello. Una proposizione che che ci piacerebbe provare è $tack.not not not p arrow p$.
 
 Ora possiamo provare che $not p or p$
+
+== Godel's Translation
+
+=== Intuitionistic Encoding 
+
+Intuionistic logic is weaker than Classic Logic under _provability_ but it is expressive
+enough to encode it thanks to *normalization*. Which is gonna be our goal in this 
+section. We will prove that an intuionistic logic system is consistent ($tack.not bot$)
+
+#def(title: "Godel's translation")[
+  Define an injective function $g$
+  - g($bot$) = $bot$
+  - g($p$) = $not not p$ ($p in "AT", p eq.not bot$)
+  - g($phi or psi$) = $not (not g(phi) and not g(psi))$
+  - $hash in {and, arrow} equiv g(phi hash psi) = g(phi) hash g(psi)$
+  - $g(forall x . phi) = forall x . g(phi)$
+  - $g(exists x. phi) = not forall x. not g(phi)$
+]
+
+#thm(title: "Derivability by translated formulas")[
+  $forall phi,$ 
+  $
+    tack_C phi arrow.l.r.long g(phi) 
+  $
+]
+
+#def(title: "Negative formulas")[
+  $phi in "FORM"$ is negative, if it is defined from $bot$ or atoms by means of $and, forall, arrow$.
+]
+
+#lemma(title: "Lemma 1")[
+  $phi in "FORM"$ negative and built from $bot$ opr $not not p$ ($p "atom"$) _then_
+  $
+    tack_i not not phi arrow.l.r.long phi
+  $
+]
+
+Let's prove this direction first ($arrow.l$): 
+$phi arrow not not phi$ is trivially true in Intuionistic logic.
+
+Let's now prove that $tack_i not not phi arrow phi$ by induction.
+
+- Base case: 
+#align(center, 
+prooftree(
+  rule(
+  rule(
+  rule(
+    $bot$, 
+    $not bot$
+  ),
+  $not not bot$,
+  $bot$
+  ),
+  $not not bot arrow bot$
+  )
+))
+- Inductive case: RIFALLO A CASA
+#align(center, 
+prooftree(
+  rule(
+  rule(
+  rule(
+    $not not p$,
+    $not p$,
+    $bot$
+  ),
+  $not not not p$,
+  $not not not not p$ 
+  ),
+  $bot$
+
+  )
+))
+
+Inductive step: $not not (forall x . phi) arrow forall x.phi$
+Altri esercizi da fare a casa:
+$
+  not not (phi arrow psi) arrow (phi arrow psi)
+$
+
+#prop(title: "Corrollary")[
+  Classical propositional first order logic is conservative over negative formulas.
+  Given $phi$ negative:
+  $
+    tack_C phi arrow.l.r.long tack_i phi
+  $
+]
+
+#prop(title: "Proposition 2")[
+  if $Gamma, phi tack_i psi arrow Gamma, not psi tack_i not phi$
+]
+
+#prop(title: "Proposition 3")[
+  ${psi_i}_(i in I)$ and $phi in "FORM"$,
+  $
+    {psi_i}_(i in I) tack_c phi arrow.l.r.long {g(psi_i)} tack_i g(phi)
+  $
+]
+
+#prop(title: "Corrollary 4")[
+  $forall phi tack_c phi arrow.double.long.l.r tack_i g(phi)$
+  if $tack.not_i bot arrow.double.long.l.r tack.not_i g(bot) arrow.double.l.r tack.not_c bot$
+]
+
+#thm(title: "Glivenko's Theorem")[
+  $
+    tack_c phi arrow.l.r.long tack_i not not phi
+  $
+]
+
+== Minimal Logic 
+
+Consider the set of rules we introduced for PL Natural Deduction and drop the rules which involve the falsum. What we obtained is called minimal logic. 
+Minimal logic had no special regulation for $bot$ and $not$.
+The falsum is treated as just every other propositional symbol.
+- EFQ $equiv bot arrow A$
+- RAA / DNA $equiv not not A arrow A$
+
+=== From Minimal Logic to Classical Logic 
+
+It's still pissible to derive classical logic from minimal logic because it's expressive enough. We can use the following translation:
+If $A$ is negative (it does not contain $or, exists$ and all atoms differents from $bot$ are negated): 
+$
+  tack_m A arrow.l.r.long tack_c not not A
+$
+
+Minimal logic if we only take implication rules and drop conjuctions we could obtain Simply typed $lambda$-calculus.
+
+
+= Lambda Calculus
+
+What is computation? In the thirties there was a debate about what is computation. There were three different approaches to define it:
+
+- Turing Machine (Alan Turing)
+- Recursive Functions (Kurt Godel)
+- Lambda Calculus (Alonzo Church)
+Hilbert stated that maths could collapse into small blocks that would help to form all other theorems. Kleene's takes Turing's pragmatic approach and formalized it with the notion of recursive functions. Church's approach was more abstract and he introduced the notion of lambda calculus.
+
+== The untyped lambda calculus
+
+#def(title: "Syntax of the untyped lambda calculus")[
+  The syntax of the untyped lambda calculus is defined by the following grammar:
+  $
+    t := x | (t t) | (lambda x . t)
+  $
+  where $x$ is a variable, $(t t)$ is an application and $(lambda x . t)$ is an abstraction.
+]
+
+Free and bound variables, $alpha-"equivalence"$: 
+$
+  &"FV"(x) = {x},\
+  &"FV"(M N) = "FV"(M) union "FV"(N),\
+  &"FV"(lambda x . M) = "FV"(M) - {x}
+$
+We define the notion of $alpha$-equivalence as follows:
+$
+  lambda x . M = lambda y . M{y \/x}  "if" y not in "FV"(M)
+$
+The capture avoiding substitution is defined as follows:
+$
+  
+    &x{N \/ x} = N,\
+    &y{N \/ x} = y "if" y eq.not x,\
+    &(M_1 M_2){N \/ x} = (M_1{N \/ x} M_2{N \/ x}),\
+    &(lambda y . M){N \/ x} = lambda y . M{N \/ x} "if" y eq.not x and y not in "FV"(N)
+$
+A term of the form ($lambda x . M$)N, which consists of a lambda abstraction applied to another term, is called a $beta$-redex. We can note that computations can be abstracted with multiple rewritings or reductions. The $beta$-reduction is defined as follows:
+
+#align(center, 
+  prooftree(
+    rule(
+      label: $beta-"reduction"$,
+      $(lambda x . M)N arrow M{N \/ x}$
+    )
+  )
+)
+
+#align(center, 
+  prooftree(
+    rule(
+      label: $"cong"_1$,
+      $M arrow_beta M'$,
+      $M N arrow_beta M'N$
+    )
+  )
+)
+
+#align(center, 
+  prooftree(
+    rule(
+      label: $"cong"_1$,
+      $N arrow_beta N'$,
+      $M N arrow_beta M N'$
+    )
+  )
+)
+
+Dove $"cong"_1$ e $"cong"_2$ sono le regole di congruenza che in realtà modellano quelle che chiamiamo "Call by Value" e "Call by Name". In particolare, la prima regola di congruenza modella il "Call by Name" mentre la seconda il "Call by Value".
+
+#align(center, 
+  prooftree(
+    rule(
+      label: $xi$,
+      $M arrow_beta M'$,
+      $lambda x . M arrow_beta lambda x . M'$
+    )
+  )
+)
+
+Questa regola invece rappresenta ad alto livello la lazyness: valuto solo nel momento dell'applicazione. 
+
+=== The Omega Term 
+
+$
+Omega = omega omega 
+$
+dove
+$
+  omega := lambda x . x x
+$
+Costruendo questo termine, vediamo come il termine continua a ridursi all'infinito. In particolare, possiamo notare che $Omega$ non ha un normal form. Questo ci permette di avere la ricorsione che ci aiuta a diventare turing completi.
+
+=== Natural Numbers 
+
+If $f$ and $x$ are lambda terms, and $n$ 0 a natural number, write $f^n x$ for the term:
+$
+  f(f(f(...(f x)...)))
+$
+where $f$ occurs $n$ times. The Church numeral $n$ is the lambda term:
+$
+  hat(n) = lambda f . lambda x . f^n x
+$
+
+=== Properties of Lambda Calculus 
+
+One of the most important properties of Lambda calculus is the Church-Rosser theorem. It states that if a term can be reduced to two different terms, then there exists a common term to which both can be further reduced. This property ensures that the order of reduction does not affect the final result, making the lambda calculus a consistent model of computation.
+
+Normalization have two different forms:
+
++ *Weak form*: exist a reduction sequence that leads to a normal form.
++ *Strong form*: all reduction sequences lead to a normal form.
+
+A consequence of the Church Rosser theorem is the extensionality provided by $eta-"equivalence"$ and $eta-"reduction"$.
+We'll see here how to formulate the exetensionality of two functions (two functions are equal if they have the same output) through three different but *equivalent* rules:
+
+#align(center, 
+  prooftree(
+    rule(
+      label: $("ext"forall)$,
+      $forall A . M A = M' A$,
+      $M = M'$
+    )
+  )
+)
+
+#align(center, 
+  prooftree(
+    rule(
+      label: $("ext")$,
+      $M x = M' x, "where" x in.not "FV"(M, M')$,
+      $M = M'$
+    )
+  )
+)
+
+#align(center, 
+  prooftree(
+    rule(
+      label: $(eta)$,
+      $M = lambda x . M x "where" x in.not "FV"(M)$
+    )
+  )
+)
+
+The presence of the axioms $(xi), ("cong"), (beta)$, it can be easily seen that $"MA" = M A$ is true for all terms $A$ if and only if $M x = M' x$ where $x$ is a fresh variable.
+
+$(eta)$ and $("ext")$ are equivalent in the presence of the other axioms of the lamdba calculus. 
+
+Single-step $eta$-reduction is the smallest relation $arrow_eta$ satisfying $("congr"_1)$, $("congr"_2)$ and $(xi)$ and the following axiom (which is the same as the $(eta)-$law), directed right to left:
+$
+  (eta) quad lambda x . M x arrow_eta M, "where" x in.not "FV"(M)
+$
+Single step $beta eta$ reduction $arrow_(beta eta)$ is defined as the union of the the single step $beta$-reduction and the single step $eta$-reduction. Multi-step $beta eta$-reduction $arrow.twohead_(beta eta)$ is the reflexive transitive closure of the single step $beta eta$-reduction.
+
+#thm(title: "Church-Rosser, 1936")[
+  Let $arrow.twohead$ denote either $arrow.twohead_beta$ or $arrow.twohead_(beta eta)$. Suppose $M, N,$ and $P$ are lambda terms such that M $arrow.twohead$ N and M $arrow.twohead$ P. Then
+there exists a lambda term Z such that N $arrow.twohead$ Z and P $arrow.twohead$ Z
+
+#align(center)[
+  #diagram(
+    node-stroke: none,
+    spacing: (3em, 3em),
+    
+    // Nodes arranged in a diamond
+    node((1, 0), $M$),
+    node((0, 1), $N_1$),
+    node((2, 1), $N_2$),
+    node((1, 2), $L$),
+
+    // Solid reduction paths from t
+    edge((1, 0), (0, 1), "->>", $beta(eta)$, label-side: center),
+    edge((1, 0), (2, 1), "->>", $beta(eta)$, label-side: center),
+
+    // Existential (dashed) join paths to t_3
+    edge((0, 1), (1, 2), "-->>", label-side: left),
+    edge((2, 1), (1, 2), "-->>", label-side: right),
+  )
+]
+]
+
+(We'll skip the proof for the untyped and we'll see only the typed case).
+
+#cor[
+  If $M =_beta N$ then there exists some $Z$ with $M, N arrow.twohead Z$. Similarly for $beta eta$.
+]
+
+_Proof_. Please refer to the figure above for an illustration of this proof. Recall that $=_beta$ is the reflexive symmetric transitive closure of $arrow_beta$. Suppose that $M =_beta N$. Then
+there exist $n >= 0$ and terms $M_0, dots, M_n$ such that $M = M_0$, $N = M_n$, and for all $i = 1, dots, n$, either $M_(i - 1) arrow beta$ or $M_i arrow M_(i - 1)$. We prove the claim by induction on n. For n = 0, we have M = N and there is nothing to show. Suppose the claim has been proven for n−1. Then by induction hypothesis, there exists a term $Z'$ such that $M arrow.twohead_beta Z'$ and $M_(n - 1) arrow.twohead_beta Z'$. Further, we know that either $N arrow M_(n - 1)$ or $M_(n - 1) arrow_beta N$. In case $N arrow_beta M_(n-1)$, then $N arrow.twohead_beta Z'$, and we are done. In case $M_(n -1) arrow_beta N$, we apply the Church-Rosser Theorem
+to $M_(n-1)$, $Z'$, and $N$ to obtain a term $Z$ such that $Z' arrow.twohead Z$ and $N arrow.twohead_beta Z$.
+Since $M arrow.twohead_beta Z' arrow.twohead_beta Z$, we are done. The proof in the case of $beta eta$-reduction is identical. $ square$
+
+#import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
+
+#figure(
+  diagram(
+    spacing: (2.2em, 2.2em),
+    node-shape: circle,
+    node-inset: 0pt,
+    node-outset: 0pt,
+    edge-stroke: 0.8pt,
+
+    // Helper styles for yellow and green circles
+    ..{
+      let m-node(pos, label) = node(
+        pos,
+        label,
+        fill: rgb("#fdfd66"),
+        radius: 1em,
+      )
+      let z-node(pos, label) = node(
+        pos,
+        label,
+        fill: rgb("#80f542"),
+        radius: 1em,
+      )
+
+      (
+        // Top level (y = 0)
+        m-node((3, 0), $M_3$),
+        m-node((5, 0), $M_5$),
+
+        // Second level (y = 1)
+        m-node((0, 1), $M_0$),
+        m-node((2, 1), $M_2$),
+        m-node((4, 1), $M_4$),
+        m-node((6, 1), $M_6$),
+
+        // Third level (y = 2)
+        m-node((1, 2), $M_1$),
+        m-node((7, 2), $M_7$),
+
+        // Green reduction nodes (y = 3, 4, 5)
+        z-node((2, 3), $Z''$),
+        z-node((3, 4), $Z'$),
+        z-node((4, 5), $Z$),
+      )
+    },
+
+    // Solid single-step reduction arrows (->)
+    edge((0, 1), (1, 2), "->"),
+    edge((3, 0), (2, 1), "->"),
+    edge((2, 1), (1, 2), "->"),
+    edge((3, 0), (4, 1), "->"),
+    edge((5, 0), (4, 1), "->"),
+    edge((5, 0), (6, 1), "->"),
+    edge((6, 1), (7, 2), "->"),
+
+    // Dotted multi-step reduction arrows (..>>)
+    edge((1, 2), (2, 3), "..>>"),
+    edge((4, 1), (2, 3), "..>>"),
+    edge((2, 3), (3, 4), "..>>"),
+    edge((6, 1), (3, 4), "..>>"),
+    edge((3, 4), (4, 5), "..>>"),
+    edge((7, 2), (4, 5), "..>>"),
+  ),
+  caption: [The proof of Corollary 4.1],
+)
+
+#cor[
+  If $M$ and $N$ are $beta$-normal forms such that $M =_beta N$, then $M =_alpha N$ (we can freely rename unbounded vars), and similarly for $beta eta$.
+]
+
+_Proof._ By Corollary 5.3, we have M $arrow.twohead_beta$ N, but since $M$ is a normal form, we have $M =_alpha N$.
+
+#cor[
+  If $M$ and $N$ are $beta$-normal forms such that $M =_beta N$, then $M =_alpha N$ (we can freely rename unbounded vars), and similarly for $beta eta$.
+]
+
+_Proof_. Suppose that $M =_beta N$ and that one of them has a $beta$-normal form. Say, for instance, that $M$ has a normal form $Z$ then $N =_beta Z$ hence $N arrow.twohead_beta Z$ by Corollary 5.3
+
+#cor[
+  The terms $x$ and $lambda y . x y$ are not $beta$-equivalent. In particular, the $eta-$ rule does not follow from the $beta$-rule.
+]
+
+The terms $x$ and $lambda y . x y$ are both $beta$-normal forms, and they are not $alpha$-equivalent. It follows by Corollary 5.3 that $x eq.not_beta lambda y . x y$.
+
+=== Parallel One Step Reduction 
+
+L'operatore $triangle.r$ di riduzione parallela permette di ridurre in un nodo però (simultaneamente) un numero qualsiasi di redex disgiunti (e annidati dentro $M$).
+
++ #align(center,
+    prooftree(
+      rule(
+        $x triangle.r x$
+      )
+    )
+  )
++ #align(center,
+    prooftree(
+      rule(
+        $M triangle.r M'$, 
+        $N triangle.r N'$, 
+        $M N triangle.r M' N'$
+      )
+    )
+  )
++ #align(center,
+    prooftree(
+      rule(
+        $M triangle.r M'$, 
+        $lambda x . M triangle.r lambda x . M'$
+      )
+    )
+  )
++ #align(center,
+    prooftree(
+      rule(
+        $M triangle.r M'$, 
+        $N triangle.r N'$, 
+        $(lambda x . M) N triangle.r M'{N' \/ x}$
+      )
+    )
+  )
++ #align(center,
+    prooftree(
+      rule(
+        $M triangle.r M' "where" x in.not "FV"(M)$, 
+        $lambda x . M x triangle.r M'$
+      )
+    )
+  )
+
+#lemma[
+  - For all $M, M'$, if $M arrow_(beta eta) M'$ then $M triangle.r M'$
+  - For all $M, M'$, if $M triangle.r M'$ then $M arrow.twohead_(beta eta) M'$
+  - $arrow.twohead_(beta eta)$ is the reflexive, transitive closure of $triangle.r$.
+]
+
+// Note: la ▷ si conserva sotto sostituzione
+#lemma(title: "Substitution")[
+  If $M triangle.r M'$ and $U triangle.r U'$, then $M[U\/y] triangle.r M'[U'\/y]$.
+
+  + $x^* = x$, for a variable.
+  + $(P N)^* = P^* N^*$, if $P N$ is not a $beta$-redex.
+  + $((lambda x . Q) N)^* = Q^*[N^*\/x]$.
+  + $(lambda x . N)^* = lambda x . N^*$, if $lambda x . N$ is not an $eta$-redex.
+  + $(lambda x . P x)^* = P^*$, if $x in.not "FV"(P)$.
+]
+
+
+#lemma(title: "Maximal parallel one-step reductions")[
+  Whenever $M triangle.r M'$, then $M' triangle.r M^*$.
+]
+
+#lemma(title: [Diamond property for $triangle.r$])[
+  If $M triangle.r N$ and $M triangle.r P$, then there exists $Z$ such that $N triangle.r Z$ and $P triangle.r Z$.
+]
+
+_Proof._ Take $Z = M^*$. #h(1fr) $square$
+
+=== Strong normalization 
+
+#def(title: "Strong normalization")[
+  A term $T$ is *strongly normalizable* if all reductions sequences:
+  $
+    M arrow_1 M_1 arrow_2 M_2 arrow_3 dots
+  $
+  eventually end (necessarily in some normal form). Equivalently, if there's no infinite reduction path from $M$.
+]
+
+#ex[
+  _Example._ The term $Omega$ is not strongly normalizable, since it has an infinite reduction path:
+  $
+    Omega arrow_beta Omega arrow_beta Omega arrow_beta dots
+  $
+]
+
+== The Simply Typed Lambda Calculus
+
+We assume a set of basic types. We use $iota$ to denote a basic type. The set of types is defined inductively as follows:
+$
+  "Simple Types": iota | A arrow B | A times B | 1
+$
+When we write types, we adopt the convetion that $times$ binds stronger than $arrow$ and associates to the right. Thus, $(A times B) arrow C$ is written as $A times B arrow C$, and $A arrow (B arrow C)$ is written as $A arrow B arrow C$.
+
+The set of raw typed lambda terms is given by the following BNF:
+
+$
+"Raw Terms: " x | (M N) | (lambda x^A . M) | chevron.l M, N chevron.r | pi_1 M | pi_2 M | *
+$
+Guardiamo ora l'equivalenza con connettivi logici tra logica e linguaggio:
+$
+  "Logic": "propositions" quad &"Languages": "types"\
+  "proposition: " P supset Q quad &"Languages: " A arrow B\
+  "propostion: " P and Q quad &"Languages: " A times B\
+  "proof of prop " P quad &"Languages: term t of type P"\
+  "proposition" P "is provable" quad &"Languages: type P is inhabited (by some term)"\
+$
+
+=== Typing rules
+
+#align(center)[
+  #rule-set(
+    prooftree(
+      rule(
+        name: [$("var")$],
+        $Gamma, x : A tack.r x : A$,
+      )
+    ),
+    prooftree(
+      rule(
+        name: [$("app")$],
+        $Gamma tack.r M N : B$,
+        $Gamma tack.r M : A -> B$,
+        $Gamma tack.r N : A$,
+      )
+    ),
+    prooftree(
+      rule(
+        name: [$("abs")$],
+        $Gamma tack.r lambda x^A . M : A -> B$,
+        $Gamma, x : A tack.r M : B$,
+      )
+    ),
+    prooftree(
+      rule(
+        name: [$("pair")$],
+        $Gamma tack.r chevron.l M, N chevron.r : A times B$,
+        $Gamma tack.r M : A$,
+        $Gamma tack.r N : B$,
+      )
+    ),
+    prooftree(
+      rule(
+        name: [$(pi_1)$],
+        $Gamma tack.r pi_1 M : A$,
+        $Gamma tack.r M : A times B$,
+      )
+    ),
+    prooftree(
+      rule(
+        name: [$(pi_2)$],
+        $Gamma tack.r pi_2 M : B$,
+        $Gamma tack.r M : A times B$,
+      )
+    ),
+    prooftree(
+      rule(
+        name: [$(*)$],
+        $Gamma tack.r * : 1$,
+      )
+    ),
+    prooftree(
+      rule(
+      $Gamma tack M: "bool"$,
+      $Gamma tack L : A quad quad Gamma tack N : A$,
+      $"if" M "then" L "else" N: "Bool" arrow A arrow A$
+      )
+    )
+  )
+]
+One important property of these typing rules is that there is precisely one rule for each kind of lambda term. Thus, when we construct typing derivations in a bottom-up fashion, there is always a unique choice of which rule to apply next. The only real choice we have is about which types to assign to variables.
+
+By “assigning a type” we mean assigning types to the free and bound variables such that the corresponding judgement is derivable.
+
+#def(title: "Typable")[
+  A term is typable if it can be assigned a type.
+]
+
+We cannot derive the same type as a value and as a function. This is the main reason why we cannot derive certain terms.
+Consider the type $Omega$:
+$
+  Omega = (lambda x^A . x x) (lambda x^A . x x)
+$
+It's not typable because you cannot assign type since it cannot reach a normal form. So $Omega$ is not a type of the simply typed lambda calculus. 
+
+Can someone exhibit a decorated derivation of Pierce's Law in $lambda S T$?
+
+#align(center)[
+  #prooftree(
+    rule(
+      label: [$(-> "I")$],
+      rule(
+        label: [$(-> "E")$],
+        rule(
+          label: [$("Id")$],
+          $x : (sigma -> tau) -> sigma tack.r x : (sigma -> tau) -> sigma$,
+        ),
+        rule(
+          label: [$(-> "I")$],
+          rule(
+            label: [$?$],
+            $arrow.zigzag$,
+            $x : (sigma -> tau) -> sigma, y : sigma tack.r M : tau$,
+          ),
+          $x : (sigma -> tau) -> sigma tack.r (lambda y . M) : sigma -> tau$,
+        ),
+        $x : (sigma -> tau) -> sigma tack.r x (lambda y . M) : sigma$,
+      ),
+      $tack.r lambda x . (x (lambda y . M)) : ((sigma -> tau) -> sigma) -> sigma$,
+    )
+  )
+]
+
+We can see that we block ourselves ($arrow.zigzag$) since it does not exist an algorithm in $lambda S T$ that fabricates a value of an arbitrary type $T$ from nothing (in fact, in ML (Meta Language) we have the same problem, it does not exist EX FALSO).
+
+#ex[
+  Can we assign types to term: 
+  $
+    pi_1 (lambda x. M) 
+  $
+  ? The answer is: NO. $pi_1$ requires that the term is a pair, but $(lambda x. M)$ is a function, not a pair. Therefore, it cannot be assigned a type in the simply typed lambda calculus.
+]
+
+#ex[
+  Can we assign types to term:
+  $
+    chevron.l M, N chevron.r (P)
+  $
+  ? NO. The application rule requires that the first term is a function, but $chevron.l M, N chevron.r$ is a pair, not a function. Therefore, it cannot be assigned a type in the simply typed lambda calculus.
+]
+
+=== Circuit Description Language
+
+Circuit Description Language is an instance of $lambda S T$.
+$
+  &"*TYPES" := "bool" | "nat" | "bit" \
+  &"*TERMS" := dots + | 0 | 1 | "true" | "false" | "NOT" | "AND" | "OR" | "CNOT"
+$ 
+definiamo: 
+$
+  &0 : "bit" quad 1 : "bit"\
+  &"AND, OR, CNOT": "bit" times "bit" arrow "bit"\
+  &"NOT": "bit" arrow "bit"\
+$
+Codifica del linguaggio:
+- Alla Church:
+  $
+    &0 := lambda 1 . lambda z . z\
+    &1 := lambda n . lambda 1 . lambda z . 1 (n 1 z)\
+    &"It" n f t := n f t\
+    &"It" 0 f t arrow_beta t\
+    &"It" 1 f t arrow_beta f ("It" n f t)
+  $
+- Alla Scott: 
+  $
+    &hat(0) := lambda 1 . lambda z . z\
+    &hat(1) := lambda n . lambda 1 . lambda z . 1 n\
+    &hat(1) : = hat(1)(hat(0)) quad hat(2) = hat(1) hat(1) hat(0) arrow_beta^* lambda 1 . lambda z . hat(1) hat(1) z 
+  $
+  Codifica ricorsore:
+  $
+    "Fix" := lambda f . (lambda x . f (x x)) (lambda x . f (x x))\
+    "Fix" g arrow_beta^* g ("Fix" g)\
+    "Rec" := "Fix" lambda x . lambda n . lambda f . lambda v. n (lambda m . f (x m f v) m v)\
+    "Rec" 0 f v arrow_beta^* (=_beta) v\
+    "Rec" 1(n) f v arrow f ("Rec" n f v) n\
+  $
+Con questo possiamo esprimere le funzioni primitive ricorsive, la minimizzazione e poi le funzioni parziali ricorsive.
