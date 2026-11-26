@@ -1826,4 +1826,71 @@ Codifica del linguaggio:
     "Rec" 0 f v arrow_beta^* (=_beta) v\
     "Rec" 1(n) f v arrow f ("Rec" n f v) n\
   $
-Con questo possiamo esprimere le funzioni primitive ricorsive, la minimizzazione e poi le funzioni parziali ricorsive.
+With this we can express primitive recursive functions, minimization, and then partial recursive functions.
+
+=== Properties of Simply Typed Lambda Calculus
+
+We can list some of the properties fo $lambda S T$: 
+
+- *Strong normalization*: 
+  Every typable term is strongly normalizable. This means that every sequence of reductions starting from a typable term will eventually terminate in a normal form. This property ensures that computations in the simply typed lambda calculus are guaranteed to finish.
+- *Safety*: 
+
+  - Type preservation:
+  $
+    tack M : A and M arrow_beta N arrow.double tack N : A
+  $
+  - Progress
+
+- *Unicity of the type*:
+  $
+    tack M : A and tack M : B arrow.double A equiv B
+  $
+
+Here's short proof of the strong normalization theorem for the $lambda S T$:
+
+_Proof._ Given $Omega(S T)$ set of well simply typed terms. 
+Given $S N = { t in Omega(S T) | t "is a normal form or "t "has a normal form"}$. We dedine:
+$
+  h(t) := "height of the derivation"
+$
+#thm(title: "Strong normalization")[
+  $forall t in Omega(S T), t "is strongly normalizing."$ 
+]
+
+#lemma(title: "Substitution Lemma")[
+  Let be $t^beta$ and $v^alpha in$ SN, with the axiom $x : A$, then $t^beta [v^alpha\/x^alpha] in$ SN.
+]
+
+_Proof._ By triple induction on:
+
++ $h(t) + h(v)$
++ $alpha$ (size)
++ $t$ (size)
+
+with $k = chevron.l h(t) + h(v), alpha, t chevron.r$
+
+We prove that every term which is one step away from $t[v\/x]$ is in SN.
++ One reduces inside $t$ or $v$ ($t arrow_beta t_1$ and $v arrow _beta v_1$) so produce $t_1[v^alpha \/ x^alpha]$ or $t[v_1 \/ x]$ and thesis follows by inductive hypothesis 1.
++ One reduces a redex $(lambda y. s) w$ where $v = lambda y . s$,
+  so the redex has been created by the substitution of $v equiv (lambda y . s)$ for x.
+  Replace $x equiv (lambda y . s) w$ by a fresh variable $z$. Then I can rewrite:
+  $
+    t^beta [v^alpha \/ x] = t'[z^alpha \/ (lambda y . s) w]
+  $
+  where $alpha equiv alpha_1 arrow alpha_2$.
+  notice that $x$ has a smaller type ($alpha_2$) $arrow.double$ by inductive hypothesis 2 now it is enough to prove that $t' in$ and $(lambda y . s) w in$ SN.Two cases:
+  + $t[v^alpha \/ x] eq.not (lambda y.s) w equiv r$. Both $t'$ and $r$ are obtained by replacing $v$ for $x$ in subterms of $t$ and then SN by inductive hypothesis 3.
+  + $t[v \/ x] eq (lambda y . s) w equiv r$ the only possible reductions must be inside $underbrace("s, w", "ih3" in "SN")$ or $underbrace(s[w\/y], "ih3" in "SN").$
+
+  _Proof._ 
+
+  - Case $x, lambda x . v$ by IH. 
+  - $u v$, where $u, v in "SN"$ by inductive hypothesis.
+
+  One has to prove that again if term: 
+  $
+    "if" t arrow_beta overline(t), overline(t) in "SN".
+  $
+  - Case 1) if $u v arrow_beta u' v or u v arrow_beta u v'$.
+  - Case 2) $u v equiv lambda x . u_1$ then $u v equiv lambda x . u_1 v arrow_beta u_1 [v\/x]$ by IH and Lemma $square$.
