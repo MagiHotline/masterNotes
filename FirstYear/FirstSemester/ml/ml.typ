@@ -1030,7 +1030,7 @@ For a fixed number of samples, as weadd features, the classification error becom
 
 The aim is to represent samples with fewer features, while preserving the structure of the data as much as possibile and keep only structure that affects class separability. We will construct a new set of dimensions, e.g. by the linear combination of original dimensions. Combine in _somehow_ old features to create new features. Ideally the new features vector should retain all important inforamtion from the old feature vector. 
 
-#def("Dimensionality reduction")[
+#def(title: "Dimensionality reduction")[
   We look for a transformation $W$ that leads from poorly structured $y$ samples into a new simpler, but more discriminant features set $x$ for classification:
   $
     x = W y
@@ -1294,3 +1294,73 @@ This is an unconstrained problem.
 
 Support vectors are all points for which a slack variable exists.
 Datasets that are non linearly separable with some noise work out great. 
+
+= Clustering 
+
+Up to now we mostly considered supervides learning scenarios, where are given: 
+- Samples $x_1, dots, x_n$
+- Class *labels* for all samples 
+We now consider unsupervised learning and particularly clustering, where we are given only the samples $x_1, dots, x_n$ and not class labels and we want to find a way to group them into clusters.
+
+#def(title: "Clustering")[
+  Clustering is an area of unsupervised leraning in which we find "clusters" or groups of similar points within the data without having a label.
+]
+
+Clustering can be used to merge all the techniques we have seen so far, for example to reduce the number of samples in a dataset, etc. 
+
+Once you apply the clustering, we have to assume that inside of each clusters, the samples inside that cluster are *similar*.
+*We still need to evaluate our model even withouth labels*. 
+
+We also need to know *how many clusters we want to find*. Clustering problem would be pretty easy if we already know the number of clusters, but in many cases we don't know it.
+
+== Proximity measures
+
+We could use the distance function in order to find clusters.
+
+#ex[
+  Object recognition and face recognition need to be invariant to translation, rotation, scale, etc.
+]
+
+There are many distance functions that can be used to measure the dissimilarity between two samples. Some of the most common distance functions are:
+
+- *Euclidean disatance* is the most common distance function:
+  $
+    d(x_i, x_j) = ||x_i - x_j||_2 = sqrt(sum_k (x_(i k) - x_(j k))^2)
+  $
+- *Manhattan distance* is the sum of the absolute differences between the coordinates of the points:
+  $
+    d(x_i, x_j) = ||x_i - x_j||_1 = sum_k |x_(i k) - x_(j k)|
+  $
+- *Hamming distance* is the number of positions at which the corresponding elements are different:
+  $
+    d(x_i, x_j) = sum_k 1_(x_(i k) eq.not x_(j k))
+  $
+- *Cosine similarity* measures the cosine of the angle between two vectors. Very popular also in Deep Learning. It's useful because of the scale invariant measure so scale should not matter in the similarity measure.
+$
+  "CosSim"(x,x') = frac(x^T dot x', ||x||_2 ||x'||_2) = cos(theta)
+$
+where: 
+- $x$ and $x'$ are the two vectors being compared.
+- $x^T$ is the transpose of vector $x$.
+- $||x||_2||x'||_2$ is the Euclidean norm (magnitude) of vector $x$ and vector $x'$.
+
+When we apply Clustering we really have a lot methods and we divide them based on their characteristics:
+- *Hard clustering*: each sample belongs to exactly one cluster.
+- *Soft clustering*: each sample can belong to multiple clusters with different degrees (Fuzzyness) of membership.
+
+== Clustering approaches
+
+There are a bunch of algorithms that try to partition the data into clusters. Some of the most common clustering algorithms are:
+- *Paritioning Clustering*: The most common example is K-means clustering. It partitions the data into k clusters by minimizing the sum of squared distances between the samples and their respective cluster centroids.
+- *Hierarchical Clustering*: This approach builds a hierarchy of clusters either by agglomerative (bottom-up) or divisive (top-down) methods. The result is often visualized as a _dendrogram_.
+- *Density Based Clustering*: Clusters are defined as dense regions of data points separated by regions of oower point density. DBSCAN (Density-Based Spatial Clustering of Applications with Noise) is a popular example.
+- *Centroid Based Clustering*: Similar to partitioning clustering, but focuses on finding cluster centroids. K-means is also an example of this approach.
+- *Distribution Based Clustering*: Assumes that the data is generated from a mixture of underlying probability distributions. Gaussian Mixture Models (GMM) are a common example.
+- *Graph-Based Clustering*: Represents the data as a graph and uses graph partitioning techniques to find clusters. Spectral clustering is an example of this approach.
+- *Subspace Clustering*: Finds clusters in different subspaces of the data, useful for high-dimensional data. Subspace clustering methods consider that not all features are _equally relevant_ for all clusters. Focusing on relevant feature subsets can lead to more accurate and interpretable clustering results.
+- *Self-Organizing Maps (SOM)*: A type of artificial neural network that uses unsupervised learning to produce a low-dimensional representation of the input space, preserving the *topological* properties of the data. SOMs provide a powerful visualization tool.
+
+=== K-Means 
+
+The most well-known and popular clustering algorithm. We have to know a priori how many clusters we need *k*. Fine with numerical attributes, but not with the categorical attributes. 
+It'
