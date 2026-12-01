@@ -1894,3 +1894,47 @@ We prove that every term which is one step away from $t[v\/x]$ is in SN.
   $
   - Case 1) if $u v arrow_beta u' v or u v arrow_beta u v'$.
   - Case 2) $u v equiv lambda x . u_1$ then $u v equiv lambda x . u_1 v arrow_beta u_1 [v\/x]$ by IH and Lemma $square$.
+  
+= Normalization
+
+David Hilbert said in one interview that he would loved to create a theory of proofs in mathematics and to reason about proofs as mathematical objects. 
+
+#def[
+  The formulas directly aboce the line in a derivation rule are called the _premises_, the formula directly below the line, the _conclusion._  In elimination rules a premise not containing the connective is called a _minor premise_. All other premises are called _major premises_.
+]
+
+#def[
+  A formula occurance $gamma$ is a _cut_ in a derivation when it is the conclusion of an introduction rule and the major premise of an elimination rule. $gamma$ is called the cut-formula of the cut.
+]
+
+Cut-elimination is the process of removing cuts from a derivation. A derivation is _cut-free_ if it contains no cuts. The reason why I want to eliminate it's because we are losing information about the proof, which we don't want. These next definitions will be likely very similar to lambda terms that we really know of.
+
+- $cal(D) arrow cal(D)^*$ (1-step reduces to $cal(D)^*$): $cal(D)^*$ is obtained by applying a conversion to a subderivation of $cal(D).$
+- $cal(D) arrow.twohead cal(D)^*$: $exists cal(D)_1, dots, cal(D)_n$ such that $cal(D) arrow cal(D)_1 arrow cal(D)_2 arrow dots arrow cal(D)_n = cal(D)^*$.
+- $cal(D)$ is in normal form (irreducible) if $cal(D) arrow.twohead cal(D)^*$ implies that $cal(D) = cal(D)^*$
+- $cal(D)$ is in normal form (irreducible) if there is no $cal(D)^*$ so that $cal(D) arrow cal(D)^*$
+
+We define $d(Phi) = "size of" Phi$ where:
+$Phi$ is a maximal formula in a derivation $cal(D)$ if:
+- $Phi$ is a cut formula
+- $d(Phi) = max{d(delta): delta "is a cut formula in "cal(D)}$
+
+#thm(title: "Weak normalization")[
+  For each $cal(D)$ there is $cal(D)^*$ so that $cal(D) arrow.twohead cal(D)^*$ and $cal(D)^*$ is in normal form.
+]
+
+_Proof._ 
++ $d = max{d(Phi): Phi "is a cut formula in "cal(D)}$
++ $n = |{delta: delta "is an occurance of a maximul cut"}|$
++ Let call $R(cal(D))$ the pair (d,n) of $cal(D)$.
+Let us assume the lexicographic well order $<$ for pairs of natural numbers: 
+$
+  (d,n) < (d', n') "iff" d < d' or (d = d' and n < n')  
+$
+The proof is by induction on $R(cal(D))$.
+
+- Base: if $R(cal(D)) = (0,0)$ then $cal(D)$ is in normal form;
+- Induction step: Let us suppose that $R(cal(D)) = (d,n)$.
+Make a reduction with a maximal cut formal $delta: cal(D) arrow cal(D)^*$, with $R(cal(D)) = (d^*, n^*)$. Now observe that $(d^*, n^*) < (d,n)$ (if $n>1$ then $d^* = d$ and $n^* = n-1$, if $n =1$ then $d^* < d$). By induction hypothesis $cal(D^*) arrow.twohead cal(D)^0$. Since $cal(D) arrow cal(D)^*$ and $cal(D)^* arrow.twohead cal(D)^0$ we have the thesis.
+
+

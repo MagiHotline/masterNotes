@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM --platform=linux/amd64 ubuntu:24.04
+FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
@@ -29,6 +29,6 @@ RUN curl -fsSL https://gef.blah.cat/py -o /root/.gef.py && \
     echo "source /root/.gef.py" > /root/.gdbinit
 
 WORKDIR /workspace
-COPY the_safe volatility nextgen_safe debug.sh ./
+COPY ./* ./
 
 CMD ["/bin/bash"]
