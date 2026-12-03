@@ -1938,3 +1938,32 @@ The proof is by induction on $R(cal(D))$.
 Make a reduction with a maximal cut formal $delta: cal(D) arrow cal(D)^*$, with $R(cal(D)) = (d^*, n^*)$. Now observe that $(d^*, n^*) < (d,n)$ (if $n>1$ then $d^* = d$ and $n^* = n-1$, if $n =1$ then $d^* < d$). By induction hypothesis $cal(D^*) arrow.twohead cal(D)^0$. Since $cal(D) arrow cal(D)^*$ and $cal(D)^* arrow.twohead cal(D)^0$ we have the thesis.
 
 
+#thm(title: "Subformula")[
+  Let $cal(D)$ be a normal deduction in the $arrow$ fragment. Then:
+
+  - Every formula in $cal(D)$ is a subformula of a conclusion or hypothesis of $cal(D)$
+  - if $cal(D)$ ends in an elimination, it has a principal branch, i.e. a sequence of formulae $A_0, dots, A_n$ such that: 
+    - $A_0$ is an (undischarged) hypothesis
+    - $A_n$ is the conclusion; 
+    - $A_i$ is the principal premise of an elimination of which the conclusion is $A_(i+1)$ (for $i=0, dots, n-1$).
+    In particular $A_n$ is a subformula of $A_0$.
+]
+
+_Proof._ 
+- If $cal(D)$ consinsts of a hypothesis, there is nothing to do.
+- If $cal(D)$ ends in an introduction then if suffices to apply the induction hypothesis to $cal(D)_1$
+- If $cal(D)$ ends in an elimination, it is not possible that the proof above the principal premise ends in an introduction, so if ends in an elimination and has a principal branch, which can be extended to a principal branch of $cal(D)$.
+
+#thm[
+  if $p$ is a propositional symbol then $tack.not p$
+]
+
+_Proof_. Each deduction $cal(D)$ with conclusion $p$ should terminate with an elimination rule. Therefore there is an undischarged hypothesis $beta$ s.t. $p$ is a subformula of $p$ and it is not true that $cal(D)$ is a derivation without undischarged hypothesis of $p$.
+
+#cor[
+  The natural deduction system based on $arrow$ is consistent.
+]
+
+== Coding the derivation 
+
+We inductively associate a code to each derivation, by means of a suitable decoration of formulas: i.e. we assign to each occurence of a formula $delta$ in a deduction tree the code of the derivation with the occurence $delta$ as a conclusion (root).

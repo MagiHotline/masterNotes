@@ -1364,3 +1364,163 @@ There are a bunch of algorithms that try to partition the data into clusters. So
 
 The most well-known and popular clustering algorithm. We have to know a priori how many clusters we need *k*. Fine with numerical attributes, but not with the categorical attributes. 
 It'
+
+== DBSCAN: Density-Based Spatial Clustering of Applications with Noise
+
+DBSCAN is a density-based clustering algorithm that groups closely packed data points together based on a specified distance and density threshold. It is particularly effective for discovering clusters of arbitrary shapes and identifying noise (outliers).
+
+== Key Parameters
+
+- *$epsilon$ (Epsilon):* The radius defining the neighborhood around a data point.
+- *$text("MinPts")$:* The minimum number of data points required within the $epsilon$-neighborhood to form a dense region (core point).
+
+== Point Classifications
+
+Given $epsilon$ and $text("MinPts")$, every data point is classified into one of three categories:
+- *Core Point:* A point that has at least $text("MinPts")$ within a radius of $epsilon$.
+- *Border Point:* A point that lies within the $epsilon$-neighborhood of a core point, but does not have enough neighbors ($< text("MinPts")$) to be a core point itself.
+- *Noise Point (Outlier):* A point that is neither a core point nor a border point.
+
+== Algorithm Steps
+
++ For each unvisited data point, determine its neighborhood based on radius $epsilon$.
++ If the number of neighbors is $gt.eq text("MinPts")$, create a new cluster and add the data point and its neighbors to this cluster.
++ Expand the cluster by recursively checking the neighbors of the newly added neighbors, applying the same $text("MinPts")$ density condition.
++ Repeat steps 1 to 3 until all data points have been visited.
+
+== Advantages and Limitations
+
+#table(
+  columns: (1fr, 1fr),
+  inset: 8pt,
+  align: top,
+  stroke: 0.5pt + luma(180),
+  fill: (x, y) => if y == 0 { luma(230) } else { white },
+  [*Advantages*], [*Limitations*],
+  [
+    - Can discover clusters of arbitrary shapes (unlike K-means, which favors spherical clusters).
+    - Naturally identifies outliers and anomalies as noise.
+    - Does not require specifying the number of clusters ($K$) *a priori*.
+  ],
+  [
+    - Highly sensitive to the choice of $epsilon$ and $text("MinPts")$.
+    - Parameter selection can be challenging and often requires domain knowledge or trial and error.
+    - Struggles with datasets containing clusters of varying densities or high-dimensional data.
+    - Computational performance may degrade on very large datasets.
+  ],
+)
+
+#pagebreak()
+
+== Clustering Evaluation Metrics
+
+Clustering evaluation techniques are broadly divided into *Extrinsic* and *Intrinsic* measures.
+
+== Extrinsic Measures
+
+Extrinsic measures evaluate clustering results against known ground-truth labels or help solve a downstream problem (e.g., classification).
+
+- *Applications:* Representing images with cluster features, training separate classifiers per cluster, or aligning clusters to known classes (e.g., 10 clusters for digits) to evaluate as a standard classifier.
+
+=== Purity
+
+Purity measures the proportion of the dominant class within each cluster:
+$ text("Purity") = 1 / N sum_k max_j |c_k inter t_j| $
+where $N$ is the total number of data points, $c_k$ is the set of points in cluster $k$, and $t_j$ is the classification with the maximum count for cluster $k$.
+
+*Example Calculation:* Suppose we have 15 total points distributed across three clusters:
+- *Cluster I* (4 points: 3 Red, 1 Blue, 0 Green):
+  $ text("Purity") = max(3, 1, 0) / 4 = 3 / 4 = 0.75 $
+- *Cluster II* (6 points: 1 Red, 4 Blue, 1 Green):
+  $ text("Purity") = max(1, 4, 1) / 6 = 4 / 6 approx 0.667 $
+- *Cluster III* (5 points: 2 Red, 0 Blue, 3 Green):
+  $ text("Purity") = max(2, 0, 3) / 5 = 3 / 5 = 0.60 $
+
+$ text("Cluster Average") &= (3/4 + 4/6 + 3/5) / 3 = 0.672 \
+  text("Weighted Average") &= (4 times 3/4 + 6 times 4/6 + 5 times 3/5) / 15 = (3 + 4 + 3) / 15 = 0.667 $
+
+- *Limitation:* While useful for comparing two clustering algorithms, purity does not tell us how well a single algorithm performs in isolation because increasing the number of clusters artificially inflates purity (reaching $1.0$ when each point is its own cluster).
+
+== Intrinsic Measures
+
+Intrinsic measures evaluate the quality of clustering without ground-truth labels. A good clustering produces high intra-cluster similarity (compactness) and low inter-cluster similarity (separation).
+
+=== Davies–Bouldin Index (DBI)
+
+DBI measures the average similarity between each cluster and its most similar cluster, balancing compactness and separation:
+$ text("DBI") = 1 / n sum_(i=1)^n max_(j eq.not i) ( (sigma_i + sigma_j) / d(c_i, c_j) ) $
+where:
+- $n$ is the number of clusters.
+- $c_i, c_j$ are the centroids of clusters $C_i$ and $C_j$.
+- $sigma_i, sigma_j$ are the average distances of all points in clusters $C_i$ and $C_j$ to their respective centroids.
+- $d(c_i, c_j)$ is the distance between centroids $c_i$ and $c_j$.
+
+- *Interpretation:* A lower DBI indicates better clustering (compact and well-separated clusters). A higher DBI suggests overlapping or overly spread-out clusters.
+
+=== Silhouette Index
+
+The Silhouette Index measures how similar an object is to its own cluster compared to other clusters. For a data point $i in C_i$:
+
++ *Intra-cluster cohesion ($a(i)$):* Average distance from $i$ to all other points in the same cluster:
+  $ a(i) = 1 / (|C_i| - 1) sum_(j in C_i, j eq.not i) d(i, j) $
++ *Inter-cluster separation ($b(i)$):* Smallest average distance from $i$ to all points in any other cluster $C_k$ ($k eq.not i$):
+  $ b(i) = min_(k eq.not i) 1 / (|C_k|) sum_(j in C_k) d(i, j) $
++ *Individual Silhouette Score ($s(i)$):*
+  $ s(i) = (b(i) - a(i)) / max{a(i), b(i)} $
++ *Overall Silhouette Score:*
+  $ text("Silhouette Score") = 1 / N sum_(i=1)^N s(i) $
+
+- *Interpretation:* Ranges from $-1$ to $+1$. Values near $+1$ indicate well-matched points; values near $0$ indicate overlapping clusters; negative values suggest points may be assigned to the wrong cluster (too many or too few clusters).
+
+=== Dunn Index
+
+The Dunn Index is defined as the ratio of the minimum inter-cluster distance to the maximum intra-cluster distance:
+$ text("Dunn Index") = (min_(i eq.not j) d(c_i, c_j)) / (max_i (max_(x, y in C_i) d(x, y))) $
+where $d(c_i, c_j)$ is the distance between cluster centroids and $max_(x, y in C_i) d(x, y)$ is the diameter (maximum distance between any two points) of cluster $C_i$.
+
+- *Interpretation:* A higher Dunn Index indicates better clustering (large separation between clusters and small cluster diameters).
+
+#pagebreak()
+
+=== Parametric Unsupervised Learning & GMM
+
+Unlike non-parametric clustering (e.g., K-means), which groups points without explicitly estimating underlying probability distributions, parametric unsupervised learning assumes that data is generated by a model with a known distributional shape but unknown parameters.
+
+=== Core Framework
+
+- *Benefits of a generative model:* We can adjust parameters to maximize the likelihood of observing the data, compute data likelihoods, and objectively compare models (selecting the one yielding the highest likelihood).
+- *Problem Setup:* Given unlabeled observations $x_1, dots, x_n$ and $m$ classes, each class $i$ is modeled by a probability distribution $p_i (x | theta_i)$. Our goal is to estimate the distribution parameters $theta_i$ and the posterior probability that each observation belongs to each class.
+- *Example Application — MRI Brain Image Segmentation:* Brain scans contain ~6 major tissue types, each characterized by distinct pixel intensity distributions modeled as Gaussians with unknown means and standard deviations.
+
+=== Gaussian Mixture Model (GMM)
+
+A GMM represents the overall data distribution as a weighted sum of $K$ Gaussian components:
+$ p(x) = sum_(k=1)^K pi_k cal(N)(x | mu_k, Sigma_k) $
+where:
+- $mu_k$: Mean vector determining the center of the $k$-th Gaussian component.
+- $Sigma_k$: Covariance matrix determining the spread and elliptical orientation of the component.
+- $pi_k$: Mixing coefficient indicating the relative weight/contribution of component $k$, subject to $sum_(k=1)^K pi_k = 1$ and $0 lt.eq pi_k lt.eq 1$.
+
+=== Expectation-Maximization (EM) Algorithm for GMM
+
+EM is an iterative optimization algorithm used to find maximum likelihood estimates of GMM parameters:
+
++ *Initialization:* Initialize means $mu_k$, covariances $Sigma_k$, and mixing coefficients $pi_k$ (often using K-means clustering results).
++ *E-step (Expectation):* Using current parameters, compute the responsibility $gamma_(n k)$—the posterior probability that Gaussian component $k$ generated data point $x_n$:
+  $ gamma_(n k) = (pi_k cal(N)(x_n | mu_k, Sigma_k)) / (sum_(j=1)^K pi_j cal(N)(x_n | mu_j, Sigma_j)) $
++ *M-step (Maximization):* Re-estimate the parameters using the responsibilities computed in the E-step:
+  - *Effective number of points assigned to cluster $k$:*
+    $ N_k = sum_(n=1)^N gamma_(n k) $
+  - *Update Mean:*
+    $ mu_k = 1 / N_k sum_(n=1)^N gamma_(n k) x_n $
+  - *Update Covariance:*
+    $ Sigma_k = 1 / N_k sum_(n=1)^N gamma_(n k) (x_n - mu_k)(x_n - mu_k)^T $
+  - *Update Mixing Coefficient:*
+    $ pi_k = N_k / N $
++ *Convergence:* Repeat the E-step and M-step until the log-likelihood or parameters converge.
+
+=== Properties of EM for GMM
+
+- Requires significantly more iterations and computational cost per cycle than K-means.
+- Commonly initialized using K-means centroids and cluster covariances to speed up convergence and improve stability.
+- Not guaranteed to converge to the global maximum of the log-likelihood function (prone to local optima).
