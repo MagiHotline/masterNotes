@@ -1524,3 +1524,210 @@ EM is an iterative optimization algorithm used to find maximum likelihood estima
 - Requires significantly more iterations and computational cost per cycle than K-means.
 - Commonly initialized using K-means centroids and cluster covariances to speed up convergence and improve stability.
 - Not guaranteed to converge to the global maximum of the log-likelihood function (prone to local optima).
+
+= Hidden Markov Models 
+
+Before, data didn't have any dependecies with the time 
+but we now consider the case where we have a sequence of data points that are dependent on each other. Example of sequential data:
+
+- *Videos* are sequences of images that are dependent on each other on *time*. 
+- *Trading* is also an example of data where the order matters because the price of a stock at time t depends on the price at time t-1. 
+- *Speech recognition* where the order of the words matters.
+- *Weather prediction* where it depends on time. Forecasting is a different task but related to classification and regression. We are predicting the weather at time t+1 given the weather at time t.
+
+== Markov Chains 
+
+Markov models are stochastic models (i.e., incorporating randomness) describing a sequence of possible events in which the probability of each event depends only on the state attained in the previous event.
+- Processes in time, the states at time t are influenced by a state at time t-1.
+- Aims to predict the next value from previous values, but it is impractical to consider a general dependence of future dependence on all previous observations.
+- *Complexity* grows as the number of observations increases.
+- Markov models assume dependence on the _most recent observations_.
+
+Markov Models are still important today also in research for causality because they inject it into the neural networks. 
+
+=== Simplest model based on _independence_ 
+
+Assume observations are independent. Let's model it with an empty graph. 
+
+#ex[
+  the prediction of rain for tomorrow is
+only based on the relative frequency of
+rainy days, while we ignore the influence of
+the previous day whether or not it rained.
+#figure(
+  image("figures/smb.png", width: 30%),
+)
+It has:
+- has $N$ states: 
+  $S = {s_1, s_2, dots, s_N}$
+- It is characterized by discrete steps: $t_1, t_2, ...$
+- The probaibility of starting from a certain state is dictated by the distribution:
+  ${pi_i}: pi_i = P(q_1 = s_i)$ with $1 <= i <= N, pi_i >= 0$ and $sum_(i=1)^N pi_i = 1$
+At the $t$-th instant of the process is exactly in one of the available states indicated by the variable $q_t$ while:
+$
+  q_t in {s_1, s_2, dots, s_N}
+$
+at each iteration, the next state is chosen with a certain probability.
+#figure(
+  image("figures/smb1.png", width: 30%),
+)
+The probability is only determined by the previous state (first order markovianity): 
+$
+  P(q_(t+1) = s_j | q_t = s_i, q_(t-1) = s_k, dots) = P(q_(t+1) = s_j | q_t = s_i)
+$
+This states that you don't need to be aware of the past states, but only the current state is enough to predict the next state. This is called the *Markov property*.
+#figure(
+  image("figures/smb2.png", width: 30%),
+)
+]
+If the model is used to predict the next observation, the distribution of prediction will only depend on the preceding observation and be independent of earlier observations.
+$
+  P(q_t = S^* | q_(t-1) = S^*) = P(q_t = S^* | q_(t-1))
+$
+We can show the transition between states invariant over times as follows:
+#figure(
+  image("figures/smb3.png", width: 70%),
+)
+The first index indicates the state at time t and the second index indicates the state at time t+1. The transition matrix is a stochastic matrix, _meaning that each row sums to 1._
+So, a Markov models ingredients are:
+
+- A *set of states* $S = {s_1, s_2, dots, s_N}$
+- A *sequence of states* $Q = {q_1, q_2, dots, q_T}$ where $q_t in S$
+- A *transition probability matrix*:
+  $
+    A = {a_(i j)} "where" a_(i j) = P(q_(t+1) = s_j | q_t = s_i)
+  $
+- An *initial probability distribution*:
+  $
+    pi = {pi_i} "where" pi_i = P(q_1 = s_i)
+  $
+
+  #ex[
+    - States: {sunny, rainy, snowy} 
+    - Transition matrix:
+      $A = mat(0.8, 0.15, 0.05; 0.2, 0.6, 0.2; 0.1, 0.3, 0.6)$
+    - Initial distribution: $pi = {.7, .25, .05}$
+    #figure(
+      image("figures/m1.png", width: 45%),
+    )
+    Let's compute the probability of the following sequence of states:
+    #figure(
+      image("figures/m2.png", width: 65%),
+    )
+  ]
+
+
+== M-th Markov Model
+
+The 2nd order MM, each observation is influenced by the previous two observation.
+The $M$-th order MM, each observation is influenced by the previous $M$ observations. The transition matrix will be of size $N^M times N$. For deep learning, since we have a lot of data, we can use a higher order MM, but in general we use the 1st order MM.
+
+== Latent Variables 
+
+Markov models are tractable (computationally manageable) but
+severely limited. 
+MM are fairly simple but it does not ammit hidden states.
+We introduce *latent variables* to provide a more general framework.When latent variables are discrete: the model is called a Hidden Markov Model (HMM). Each state is associated with a probability function that describes the probability that a certain output (symbol) is emitted by that state.
+
+== Formal definition of HMM 
+
+An HMM consinsts of:
+
+- A set of states $S = {s_1, s_2, dots, s_N}$.  
+- A transition probability matrix $A = {a_(i j)}$ where $a_(i j) = P(q_(t+1) = s_j | q_t = s_i)$.
+- An initial probability distribution $pi = {pi_i}$ where $pi_i = P(q_1 = s_i)$.
+- A set $V = {v_1, v_2, dots, v_M}$ of possible observations (observation symbols). If you are an inside of a state, what are the probabilities of observing a certain phenomena.
+- A probability distribution on observation symbols $B = {b_(j k)}$, which indicates the probability of emission of the symbol $v_k$ when the system state is $s_j$.
+
+An HMM is denoted with a triple $lambda = (A, B, pi)$:
+
+#figure(
+      image("figures/m3.png", width: 70%),
+)
+
+#ex[
+Markov process is shown by the interaction between “Rainy” and
+“Sunny” in the below diagram and each of these are *hidden states*. *Observations* are known data and refers to “Walk”, “Shop”, and “Clean”. In ML sense, *observation* is our *training data*, and _the number of hidden states_ is our _hyperparameter_ for our model.
+#figure(
+      image("figures/m4.png", width: 70%),
+)
+Observations are what we have adn the hidden states are what we want to find. Hypermater you can change it but not traning data.
+*State transition probabilities* are the arrows point to each hiddent states. *Observation probability matrix* are the #text(fill: blue)[blue] and #text(fill: red)[red] arrows pointing to each observation from each hidden state. 
+The matrix $B$ is row stochastic meaning the rows add up to 1.
+]
+
+=== Conditional Independecne with latent variables 
+
+#figure(
+      image("figures/m5.png", width: 70%),
+)
+Edges convey *conditional independence*: 
+- $O_2$ is conditionally independent of everything else given $s_2$
+- $s_4$ is conditionally independent of everything else given $s_3$
+
+There are different types of HMM structure: 
+#figure(
+      image("figures/m6.png", width: 70%),
+)
+
+#ex[
+An example on HMM usage:
+- Let's assume you are a climatologist in the year 2799
+- You study global warming 
+- You do not have records of the weather in Verona for the summer of 2008
+- But you have the diary of Sushila Cacata who listed how many ice creams he ate every date that summer
+- Your task is to figure out how hot it was in that summer
+Given: 
+- ice cream observation sequence ($B$): $1,2,3,2,2,2,3, dots$
+- Produce: weather sequence ($A$): hot, cold hot, hot hot, cold 
+- HMM for ice cream:
+#figure(
+      image("figures/m7.png", width: 90%),
+)
+#figure(
+      image("figures/m8.png", width: 90%),
+)
+The best HMM is the one that maximizes the probability of the observation sequence given the model. It means that your models fits the best on the observation sequence. 
+
+Given an HMM $lambda$ model and an observations sequence $O = {o_1, o_2, dots, o_T}$, determine the likelihood $P(O | lambda)$.
+Given the following HMM:
+#figure(
+      image("figures/m9.png", width: 90%),
+)
+how likely is the sequence 3 1 3?
+
+To solve this, for Markov Chain, we follow the states and multiply the probabilities as we did before. But we do not know what the states are for an HMM! 
+Thus, let’s start with a simpler situation.
+- *(A naive approach)*: Computing the *observation likelihood* for a *given hidden state* sequence Assume we know the weather and want to predict how much ice cream Matteo would eat E.g., P(3 1 3 | H H C). It does not matter with what we start, we just need to follow the arrows and multiply the probabilities. Computing likelihood of 3 1 3 given hidden state sequence: 
+  $
+  P(O | Q) = Pi_(i=3)^T  P(o_i | q_i)
+  $
+  then 
+  $
+    P(3 1 3 | H H C) = P(3 | H) P(1 | H) P(3 | C)
+  $
+  #figure(
+        image("figures/m10.png", width: 30%),
+  )
+  We still did not finish because we didn't integrate the fact in which order the hidden states are. We need to calculate another probability which is starting from a state e.g. hot and then we go to another hot state... so we computin gthe join probability of observation and state sequence:
+  $
+  P(O,Q) = P(O | Q) times P(Q) = Pi_(i=3)^T  P(o_i | q_i) times Pi_(i=2)^T  P(q_i | q_(i-1))
+  $
+  $
+  P(3,1,3 | H H C) &= P("hot" | "start") * P("hot" | "hot") * \
+  &P("cold" | "hot") * P(3 | H) * P(1 | H) * P(3 | C)
+  $
+  Computing likelihood of 3 1 3:
+  $
+    P(O) = sum_Q P(O, Q) = sum_Q P(O | Q) P(Q)
+  $
+  We are still not done because we need to sum over all possible hidden state sequences since we chose "hot hot cold" but we could have chosen "hot cold hot" or "cold hot hot" etc.
+  We need to sum over all possible hidden state sequences. For 3 observations and 2 hidden states, there are $2^3 = 8$ possible sequences.
+]
+The example was easy because we had few possible states but in case for example for NLP we need to consider a lot of states and a lot of observations. The naive approach is not feasible because the number of possible sequences grows *exponentially* with the length of the observation sequence. 
+
+We need to apply the *forward algorithm*.
+
+A still open problem is that there does not exist a method to find  the length of the observation sequence that is needed to make a good prediction. It is still an open problem in research.
+
+

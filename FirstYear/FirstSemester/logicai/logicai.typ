@@ -1966,4 +1966,82 @@ _Proof_. Each deduction $cal(D)$ with conclusion $p$ should terminate with an el
 
 == Coding the derivation 
 
-We inductively associate a code to each derivation, by means of a suitable decoration of formulas: i.e. we assign to each occurence of a formula $delta$ in a deduction tree the code of the derivation with the occurence $delta$ as a conclusion (root).
+We inductively associate a code to each derivation, by means of a suitable decoration 
+of formulas: i.e. we assign to each occurence of a formula $delta$ in a deduction tree the code of the derivation with the occurence $delta$ as a conclusion (root).
+
+If we want to give all the rules that govern Curry Howard we take exactly what we
+have seen hold for vary versions for Lambda Calculus with all 
+the closures on terms.
+
+System T of Godel is something that Godel wanted to use 
+to prove the consistency of arithmetic. It is a simply typed lambda 
+calculus with natural numbers and primitive recursion.
+
+= Modal Logic 
+
+Extensions of classical logic by means of new logical operators.
+We add the modal operators $square$ and $diamond$ to the language of 
+propositional logic. The operator $square$ is read as "necessarily" and the operator $diamond$ is read as "possibly".
+
+== Temporal Logic  
+
+Logics related to modal logic where:
+
+- $square A$: $A$ holds always (in the future)
+- $diamond A$: $A$ holds at some point (in the future)
+- $circle.small A$: $A$ holds at the next moment (in the future)
+- $A$ until $B$: $A$ must remain true at all following time points 
+  until $B$ becomes true.
+
+== Syntax 
+
+We can also define the modal logic by saying $not square not equiv diamond$. We define the same as propositional logic with the addition of the modal operators $square$ and $diamond$. 
+Given a set $Z$ of modal formulas the modal logic $cal(L)[Z]$ is defined by means of the following axioms and inference rules plus a notion of derivation:
+
+- Axioms 
+  - if A,B,C are formulas then the following are axioms: 
+    - $A arrow (B arrow A)$
+    - $(A arrow (B arrow C)) arrow ((A arrow B) arrow (A arrow C))$
+    - $(not A arrow not B) arrow ((not B arrow A) arrow B))$ (A form of reductio ad absurdum)
+    - $square (A arrow B) arrow (square A arrow square B)$ ($K$ axiom, the one that defines "Normal" Modal Logic)
+  - if $A in Z$ then $A$ is an axiom. Inference rules:
+  #align(center,
+  rule-set(
+      prooftree(
+        rule(
+          label: "MP",
+          $A arrow B, A tack.r B$,
+          $A tack.r B$
+        )
+      ),
+      prooftree(
+        rule(
+              label: "Nec",
+              $A tack.r B$,
+              $square A tack.r square B$
+            )
+          )
+      )
+  )
+
+- Derivations 
+  - A derivation is a finite sequence $A_1, dots, A_n$ of formulas such that each $A_i$ is either an axiom or follows from previous formulas by means of the inference rules. The last formula $A_n$ is called the conclusion of the derivation.
+
+$cal(L)[emptyset]$ is called minimal normal lopgic and $cal(L)[emptyset]$ is denoted by simply by $K$. 
+If $N_1, dots, N_k$ are names of schemas of formula the sequence $N_1, dots, N_k$ is the set $N_1^* union dots union N_k^*$ where 
+$N_i = {A : "A is an instance of the schema "N_i}$. 
+Some schema:
+
+- $D$: $square A arrow diamond A$
+- $T$: $square A arrow A$
+- $4$: $square A arrow square square A$
+- $B$: $A arrow square diamond A$
+- $.2$: $diamond square A arrow square diamond A$
+
+Some modal logic:
+
+- $T := cal(L)[T]$
+- $S 4 := cal(L)[T, 4]$ 
+- $S 5 := cal(L)[T, 4, B]$
+- $K T := cal(L)[T]$
+- $K 4 := cal(L)[4]$ 
