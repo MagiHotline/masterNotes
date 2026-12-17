@@ -20,6 +20,12 @@ fun is_value (Integer _) = true
   | is_value (Loc _) = true
   | is_value _ = false;
 
+fun is_normal_type (TInt) = true
+  | is_normal_type (TBool) = true
+  | is_normal_type (TUnit) = true
+  | is_normal_type (TRef _) = true
+  | is_normal_type _ = false;
+
 exception Fail of string;
 
 fun apply_operator (Integer n1, Plus, Integer n2) = Integer (n1 + n2)
@@ -58,11 +64,8 @@ fun reduce (Integer _, _) = NONE
       (case reduce(e, store) of
         SOME (e', store') => SOME (Not e', store')
       | NONE => NONE)
-  (* If, Seq, While*)
   | reduce (If (e1, e2, e3), store) =
-    (* If e is a value then ...*)
     if is_value e1 then
-      (* We need to check if b is a Boolean and also if its true or false *)
       (case e of
         Boolean b => if b then SOME (e2, store) else SOME (e3, store)
       | _ => NONE)
@@ -71,14 +74,102 @@ fun reduce (Integer _, _) = NONE
         SOME (e1', store') => SOME (If (e1', e2, e3), store')
       | NONE => NONE)
   | reduce (Seq (e1, e2), store) =
-    (* If e1 is skip, then return e2, if not reduce until its not skip *)
     if is_value e1 then
       (case e1 of
         Skip => SOME (e2, store)
       | _ => NONE (* e1 cannot be reduced further *))
     else
-      (* If e1 is not a value reduce it *)
     (case reduce(e1, store) of
       SOME (e1', store') => SOME (Seq (e1', e2), store')
     | NONE => NONE)
   | reduce (While (e1, e2), store) = SOME (If (e1, Seq(e2, While(e1, e2)), Skip), store)
+  | reduce (Ref e, s) = if is_value e then (
+    let val l = Ministore.alloc(s, e) in SOME (Loc l, (l,e) :: s) end
+    ) else (
+      case reduce (e, s) of
+        SOME (e',s') => SOME (Ref e', s')
+      | NONE => NONE
+    )
+  | reduce (Deref e, s) = if is_value e then
+    case e of
+      Loc l => (let val v = Ministore.lookup(s, l) in SOME (v, s) end)
+    | _ => raise Fail "You can't deref a non location"
+  else (
+    case reduce (e, s) of
+      SOME (e',s') => SOME (Deref e', s')
+    | NONE => NONE
+  )
+  | reduce (Assign (e1, e2), s) =
+    if is_value e1 andalso is_value e2 then
+      case e1 of
+        Loc l1 => (
+        let
+          val s' = (case Ministore.update(s, l1, e2) of
+            SOME store => store
+          | NONE => NONE)
+        in
+            SOME (Skip, s')
+        end )
+      | _ => raise Fail "You can't deref a non location"
+    else if is_value e2 then
+      (case reduce (e1, s) of
+        SOME (e1',s') => SOME (Assign (e1', e2), s')
+      | NONE => NONE)
+    else
+      (case reduce(e2, s) of
+        SOME (e2',s') => SOME (Assign (e1, e2'), s')
+      | NONE => NONE);
+
+(*
+  Well typed programs don't go wrong
+*)
+
+(*
+typeEnv store di tipi di locs
+fun infertype' : typeEnv -> expr -> type_L1 option
+*)
+(*
+  Farlo per i tipi base, operatori, controllo, loc, lref, assign etc
+*)
+
+
+fun infertype' (_, Integer _) = SOME TInt
+  | infertype' (_, Boolean _) = SOME TBool
+  | infertype' (_, Skip) = SOME TUnit
+  | infertype (te, Loc l) = Ministore.lookup(te, l)
+  | infertype' (_, Op (lhs, oper, rhs)) =
+    (case oper of
+      And =>
+      (case (lhs, rhs) of
+        (TBool, TBool) => SOME TBool
+      | (_, _) => NONE)
+    | Or =>
+      (case (lhs, rhs) of
+        (TBool, TBool) => SOME TBool
+      | (_, _) => NONE)
+    | Eq =>
+      (case (lhs, rhs) of
+        (TInt, TInt) => SOME TBool
+      | (TBool, TBool) => SOME TBool
+      | (_, _) => NONE)
+    | LT =>
+      (case (lhs, rhs) of
+        (TInt, TInt) => SOME TBool
+      | (_, _) => NONE)
+    | GT =>
+      (case (lhs, rhs) of
+        (TInt, TInt) => SOME TBool
+      | (_, _) => NONE)
+    | _ =>
+      (case (lhs, rhs) of
+        (TInt, TInt) => SOME TInt
+      | (_, _) => NONE))
+  | infertype' (te, If (e1, e2, e3)) = (
+    case (infertype (te, e1), infertype (te, e2), infertype(te, e3)) of
+    (SOME TBool, SOME t2, SOME t3) => if t2 = t3 then t2 else NONE (*Entrambi i branches devono essere dello stesso tipo*)
+    |  _ => NONE)
+  | infertype' (te, Seq (e1, e2)) = (
+    (case (infertype' (te, e1), infertype' (te, e2)) of
+      (SOME TUnit, SOME TUnit) => TUnit
+    | _ => NONE)
+  )

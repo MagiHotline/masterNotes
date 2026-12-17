@@ -97,6 +97,10 @@ structure MiniStore = struct
       SOME (_, value) => SOME value
     | NONE => NONE;
 
+  fun lookup ([], l) = NONE
+    | lookup ( (l',v')::pairs, l) =
+      if l = l' then SOME v' else lookup (pairs, l)
+
   (*
     Tries to update the variable
     If the variables is found, append new variable shadowing the previous one

@@ -2045,3 +2045,64 @@ Some modal logic:
 - $S 5 := cal(L)[T, 4, B]$
 - $K T := cal(L)[T]$
 - $K 4 := cal(L)[4]$ 
+
+== Possible World Semantics or Kripke Semantics
+
+Let Prop be the set of propostional symbols. These are semantics that have a classic metatheory.
+A structure F = $<U,R>$ where U is a nonempty set and $R subset.eq U times U$ is called *frame* ($cal(F)$ is a graph.
+A *valuation* on a frame F = $<U, R>$ is a function $V: U arrow 2^("Prop")$.
+A *Kripke* model M is a frame plus a valuation $V, M = <U,R,V>$.
+
+#def[
+Let $cal(M) = <U, R, V>$ a model, the satisfiability relation 
+$M tack.rr subset.eq W F F$ is defined as: 
+
+- $cal(M), w tack.rr A and B arrow.long.double.l.r cal(M), w tack.rr "AND" cal(M), w tack.rr B$
+- $cal(M), w tack.rr A or B arrow.long.double.l.r cal(M), w tack.rr "OR" cal(M), w tack.rr B$ 
+- $cal(M), w tack.rr not A arrow.long.double.l.r cal(M), w tack.rr.not A$ 
+- $cal(M), w tack.rr A arrow B arrow.long.double.l.r cal(M), w tack.rr A$ implies $cal(M), w tack.rr B$
+- $cal(M), w tack.rr square A arrow.long.double.l.r forall v in U, w R v arrow cal(M), v tack.rr A$
+- $cal(M), w tack.rr diamond A arrow.long.double.l.r exists v in U, w R v and cal(M), v tack.rr A$
+- $cal(M), w tack.rr.not bot$
+- $cal(M), w tack.rr p "iff" p in V(w)$
+]
+
+Let $M$ be a model, $M tack.rr A$ iff for each $u in U$ we have $M, w tack.rr A$.
+
+Let $M$ be a model and let $Sigma$ be a set of formulas, $M tack.rr Sigma$ iff for each $A in Sigma M tack.rr A$.
+
+$tack.rr A$ iff for each model $M$ we have $M tack.rr A$.
+
+Let $F$ be a frame, $F tack.rr A$ iff for each valuation $V, <F,V> tack.rr A$.
+
+Let $F$ be a frame, $F, w tack.rr A$ iff for each valuation $V, <F,V>, w tack.rr A$.
+
+== Modal definability
+
+Let $A (Sigma)$ be a formula (a set of formulas), we say that $A (Sigma)$ defines a first/second order priority $Phi$ in the language with $(R,=)$ if for each $F (F in "Fr"(A)) (F in "Fr"(Sigma) "iff" F tack.rr Phi)$. 
+
+If the set $Sigma$ defines the condition $Phi$ then we say also that logic $L[Sigma]$ defines $Phi$.
+
+- *D*: $square A arrow diamond A$, defines the condition of seriality: $forall w in U exists v in U, w R v$.
+- *T*: $square A arrow A$, defines the condition of reflexivity: $forall w in U, w R w$.
+- *4*: $square A arrow square square A$, defines the condition of transitivity: $forall w, v, u in U, w R v and v R u arrow w R u$.
+- *B*: $diamond square A arrow A$, defines the condition of symmetry: $forall w, v in U, w R v arrow v R w$.
+- *G*: $diamond square A arrow square diamond A$, defines the condition of confluence: $forall w, v, u in U, w R v and w R u arrow exists z in U, v R z and u R z$.
+
+#prop[
+  $square alpha arrow square square alpha$ defines transitivity $forall w, v, u in U, w R v and v R u arrow w R u$.
+]
+_Proof._ 
+
++ $F tack.rr forall x,y,z (x R y and y R z arrow x R z) arrow F tack.rr square alpha arrow square square alpha$. Let $F,w tack.rr square alpha$, and therefore $F,w'' tack.rr alpha$ namely $F,w' tack.rr square alpha$ and $F,w tack.rr square square alpha$.
++ $F tack.rr square alpha arrow square square A arrow F tack.rr forall x,y,z (x R y and y R z arrow x R z)$. Let us suppose that $F, w tack.rr square alpha arrow square square alpha$; we fix te following assignment $V(alpha) = {v | w R v}$. We have that $F,V,w tack.rr square alpha$ and by hypothesis $F,V,w tack.rr square square alpha$. Now for a generic $v in V(alpha)$, let $w''$ s.t. $v R w''$. As $F,V,w'' tack.rr alpha$, we must have that $R$ is transitive.
+
+FARE A CASA LE ALTRE DEFINIZIONI.
+
+- $"Fr"(K) = {<U,R>: R "is a generic relation"}$
+- $"Fr"(K D) = {<U,R>: R "is total"}$
+- $"Fr"(K T) = {<U,R>: R "is reflexive"}$
+- $"Fr"(S 4) = {<U,R>: R "is a preorder"}$
+- $"Fr"(S 4.2) = {<U,R>: R "is a total preorder"}$ 
+- $dots$
+- $"Fr"(S 5) = {<U,R>: R "is an equivalence relation"}$
